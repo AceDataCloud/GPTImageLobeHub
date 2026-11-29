@@ -1,4 +1,6 @@
 {
+  "category": "media-generate",
+  "icon": "https://cdn.acedata.cloud/uploads/plugin-gpt-image-dify-b525d3451af82c229d95.png",
   "identifier": "acedatacloud-gptimagelobehub",
   "name": "GPT Image by Ace Data Cloud",
   "version": "0.1.1",
