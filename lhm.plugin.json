@@ -1,4 +1,6 @@
 {
+  "category": "media-generate",
+  "icon": "https://cdn.acedata.cloud/uploads/plugin-gpt-image-dify-b525d3451af82c229d95.png",
   "identifier": "acedatacloud-gptimagelobehub",
   "name": "GPT Image by Ace Data Cloud",
   "version": "0.1.1",
@@ -17,7 +19,7 @@
   "tools": [
     {
       "name": "gpt_image_generate",
-      "description": "Generate images using OpenAI image models via AceDataCloud.\n\nCreates AI-generated images from text descriptions using models like\ngpt-image-1, dall-e-3, and nano-banana variants.\n\nUse this when:\n- You want to create an image from a text description\n- You need AI-generated artwork or illustrations\n- You want to generate product mockups or visual concepts\n\nReturns:\n    JSON with a `task_id`. Generation runs asynchronously — poll\n    `openai_get_task` with that id until it reports `finished_at`, then\n    read the image URLs from its `response`. When `callback_url` is set the\n    result is POSTed there instead.\n",
+      "description": "Generate images from a text prompt with an explicitly selected GPT Image model through Ace Data Cloud. For the models supported by this connector, call `gpt_image_list_models`. Generation returns a `task_id`. Pass that ID to `gpt_image_get_task` to check completion and retrieve the result.",
       "inputSchema": {
         "properties": {
           "prompt": {
@@ -222,7 +224,7 @@
     },
     {
       "name": "gpt_image_edit",
-      "description": "Edit or modify existing images using OpenAI image models via AceDataCloud.\n\nApplies AI-powered edits to existing images based on text descriptions.\nCan modify, extend, or transform images while preserving desired elements.\n\nUse this when:\n- You want to modify an existing image\n- You need to add, remove, or change elements in an image\n- You want to apply a specific style or transformation to an image\n\nReturns:\n    JSON with a `task_id`. Editing runs asynchronously — poll\n    `openai_get_task` with that id until it reports `finished_at`, then\n    read the image URLs from its `response`. When `callback_url` is set the\n    result is POSTed there instead.\n",
+      "description": "Edit existing images from a text instruction with an explicitly selected GPT Image model through Ace Data Cloud. For the models supported by this connector, call `gpt_image_list_models`. Editing returns a `task_id`. Pass that ID to `gpt_image_get_task` to check completion and retrieve the result.",
       "inputSchema": {
         "properties": {
           "image": {
@@ -414,7 +416,7 @@
     },
     {
       "name": "gpt_image_get_task",
-      "description": "Retrieve a single async image task by its task ID or custom trace ID.\n\nImage generation and editing requests are submitted asynchronously and\nreturn a task_id immediately. Use this tool to poll until the task\nfinishes and to retrieve the final image URLs.\n\nA task is complete once it carries a `finished_at` timestamp. While it is\nstill running this tool waits ~5s before returning, so repeated calls\npoll at a sane rate.\n\nUse this when:\n- You called openai_generate_image or openai_edit_image and got a task_id\n- You want to check the status of an async image task\n\nReturns:\n    JSON object with task details (id, trace_id, type, request, response,\n    created_at, started_at, finished_at, elapsed) or an empty object if not found.\n",
+      "description": "Retrieve a single asynchronous GPT Image task by its original task ID or custom trace ID. Use the ID returned by `gpt_image_generate` or `gpt_image_edit`. Read the task status and response to see whether it finished and whether an image is available.",
       "inputSchema": {
         "properties": {
           "id": {
