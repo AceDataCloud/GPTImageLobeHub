@@ -1,3 +1,7 @@
+# 0.1.2
+
+Use the published shared GPT Image profile at mcp-openai-pro 2026.11.30.2. The same five tools support all 17 public GPT Image model IDs. Align the Market tool schemas with the installed profile and keep explicit model selection.
+
 # 0.1.1
 
 Require python-dotenv>=1.2.4,<2 so the dotenv-disable flag is guaranteed by the supported dependency range. A real dependency test confirms project .env contents cannot set an alternate endpoint. Version 0.1.0 is superseded; existing release artifacts remain immutable.

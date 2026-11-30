@@ -2,8 +2,10 @@
 
 import json
 import os
-import sys
 import subprocess
+import sys
+from importlib.metadata import version
+from pathlib import Path
 from unittest.mock import AsyncMock
 
 import httpx
@@ -17,6 +19,14 @@ EXPECTED_TOOLS = {
     "gpt_image_generate", "gpt_image_edit", "gpt_image_get_task",
     "gpt_image_list_tasks", "gpt_image_list_models",
 }
+EXPECTED_MODELS = {
+    "gpt-image-1",
+    "gpt-image-1.5",
+    *(f"gpt-image-{model}{tier}"
+      for model in ("2", "2.5-flare", "2.5-sunburst", "2.6-flare", "2.6-sunburst")
+      for tier in ("", ":official", ":reverse")),
+}
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_launch_fixes_profile_and_strips_ambient_secrets(monkeypatch):
@@ -58,13 +68,31 @@ def shared_server(monkeypatch):
 async def test_actual_shared_profile_has_five_tools_and_explicit_image_models(shared_server):
     tools = await shared_server.list_tools()
     assert {tool.name for tool in tools} == EXPECTED_TOOLS
+    manifest = json.loads((ROOT / "lhm.plugin.json").read_text())
+    declarations = {tool["name"]: tool for tool in manifest["tools"]}
+    assert set(declarations) == EXPECTED_TOOLS
     for tool in tools:
+        assert declarations[tool.name]["inputSchema"] == tool.inputSchema
+        assert declarations[tool.name]["outputSchema"] == tool.outputSchema
         if tool.name in {"gpt_image_generate", "gpt_image_edit"}:
             schema = tool.inputSchema
             assert "model" in schema["required"]
             assert "default" not in schema["properties"]["model"]
-            assert all(value.startswith("gpt-image-") and ":reverse" not in value
-                       for value in schema["properties"]["model"]["enum"])
+            assert set(schema["properties"]["model"]["enum"]) == EXPECTED_MODELS
+
+
+def test_market_and_install_metadata_pin_the_same_adapter_version():
+    release_version = version("gpt-image-lobehub")
+    manifest = json.loads((ROOT / "lhm.plugin.json").read_text())
+    install = json.loads((ROOT / "install-stdio.json").read_text())["mcpServers"]["gpt-image-by-ace"]
+    assert manifest["identifier"] == "acedatacloud-gptimagelobehub"
+    assert manifest["version"] == release_version
+    assert install["args"] == [
+        "--from",
+        f"https://github.com/AceDataCloud/GPTImageLobeHub/releases/download/v{release_version}/"
+        f"gpt_image_lobehub-{release_version}-py3-none-any.whl",
+        "gpt-image-lobehub",
+    ]
 
 
 @pytest.mark.parametrize("status", [401, 403, 429, 500])
@@ -108,12 +136,12 @@ async def test_installed_launcher_real_stdio_information_only():
     async with stdio_client(StdioServerParameters(command="gpt-image-lobehub", env=env)) as (read, write):
         async with ClientSession(read, write) as session:
             initialized = await session.initialize()
-            assert initialized.serverInfo.name == "GPT Image by Ace Data Cloud"
+            assert initialized.serverInfo.name == "GPT Image"
             assert {tool.name for tool in (await session.list_tools()).tools} == EXPECTED_TOOLS
             result = await session.call_tool("gpt_image_list_models", {})
             assert not result.isError
             models = json.loads(result.content[0].text)["models"]
-            assert models and all(value.startswith("gpt-image-") for value in models)
+            assert set(models) == EXPECTED_MODELS
 
 
 def test_supported_dotenv_really_ignores_project_file(tmp_path):

@@ -3,10 +3,10 @@
   "icon": "https://cdn.acedata.cloud/uploads/plugin-gpt-image-dify-b525d3451af82c229d95.png",
   "identifier": "acedatacloud-gptimagelobehub",
   "name": "GPT Image by Ace Data Cloud",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "Ace Data Cloud",
   "authorUrl": "https://github.com/AceDataCloud",
-  "description": "GPT Image generation, editing, same-ID task retrieval/listing and free model information through Ace Data Cloud. Five tools from the pinned shared GPT Image profile; explicit model selection and safe error metadata.",
+  "description": "GPT Image generation, editing, same-ID task retrieval/listing and free model information through Ace Data Cloud. Five tools from the pinned shared GPT Image profile; explicit selection from 17 GPT Image models and safe error metadata.",
   "homepage": "https://github.com/AceDataCloud/GPTImageLobeHub",
   "tags": [
     "gpt image",
@@ -34,9 +34,18 @@
               "gpt-image-1.5",
               "gpt-image-2",
               "gpt-image-2.5-flare",
+              "gpt-image-2.6-flare",
+              "gpt-image-2.5-flare:reverse",
+              "gpt-image-2.6-flare:reverse",
               "gpt-image-2.5-flare:official",
+              "gpt-image-2.6-flare:official",
               "gpt-image-2.5-sunburst",
+              "gpt-image-2.6-sunburst",
+              "gpt-image-2.5-sunburst:reverse",
+              "gpt-image-2.6-sunburst:reverse",
               "gpt-image-2.5-sunburst:official",
+              "gpt-image-2.6-sunburst:official",
+              "gpt-image-2:reverse",
               "gpt-image-2:official"
             ],
             "title": "Model",
@@ -44,23 +53,43 @@
           },
           "size": {
             "default": "auto",
-            "description": "Image dimensions as 'WIDTHxHEIGHT' or 'auto' (default). GPT Image 2 and 2.5 models accept custom dimensions matching the format (multiples of 16, longer side ≤ 3840, total pixels 655,360–8,294,400, aspect ratio ≤ 3:1). Common presets — 1K: '1024x1024', '1536x1024', '1024x1536', '1792x1024', '1024x1792'; 2K: '2048x2048', '2048x1536', '1536x2048', '2048x1152', '1152x2048'; 4K: '2880x2880', '3264x2448', '2448x3264', '3840x2160', '2160x3840'. dall-e-2: '256x256', '512x512', '1024x1024'. dall-e-3: '1024x1024', '1792x1024', '1024x1792'.",
+            "description": "Image dimensions as 'WIDTHxHEIGHT' or 'auto' (default). GPT Image 2, 2.5 and 2.6 models accept custom dimensions matching the format (multiples of 16, longer side ≤ 3840, total pixels 655,360–8,294,400, aspect ratio ≤ 3:1). Common presets — 1K: '1024x1024', '1536x1024', '1024x1536', '1792x1024', '1024x1792'; 2K: '2048x2048', '2048x1536', '1536x2048', '2048x1152', '1152x2048'; 4K: '2880x2880', '3264x2448', '2448x3264', '3840x2160', '2160x3840'. dall-e-2: '256x256', '512x512', '1024x1024'. dall-e-3: '1024x1024', '1792x1024', '1024x1792'. These GPT Image limits apply to static images. GIF uses a 512x512 preview when size is auto; size, frame count and n share a separate model pixel budget.",
             "title": "Size",
             "type": "string"
           },
           "quality": {
             "default": "auto",
-            "description": "Image quality. Options: 'auto' (default), 'high', 'medium', 'low', 'hd' (dall-e-3 high detail), 'standard' (dall-e-3 standard).",
+            "description": "Image quality. GPT Image: 'auto' (default), 'high', 'medium', 'low'. GPT Image 2.5 and 2.6 Flare/Sunburst (including ':reverse' and ':official') also support 'xhigh' and 'max'. Official variants bill actual token usage. dall-e-3: 'hd' or 'standard'; dall-e-2: 'standard' only.",
             "enum": [
               "auto",
               "high",
               "medium",
               "low",
+              "xhigh",
+              "max",
               "hd",
               "standard"
             ],
             "title": "Quality",
             "type": "string"
+          },
+          "complexity": {
+            "anyOf": [
+              {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "GPT Image 2.6 only: planning complexity, independent of quality, with no separate surcharge. Omit for model default high; official variants still bill actual tokens.",
+            "title": "Complexity"
           },
           "n": {
             "anyOf": [
@@ -72,19 +101,50 @@
               }
             ],
             "default": null,
-            "description": "Number of images to generate (1-10). Default is 1.",
+            "description": "Number of output files (1-10), not GIF frames. Default is 1.",
             "title": "N"
           },
           "output_format": {
             "default": "png",
-            "description": "Output file format. Options: 'png' (default), 'jpeg', 'webp'.",
+            "description": "Output format: png (default), jpeg, webp; gif for GPT Image 2.6 Flare/Sunburst (standard/reverse/official). GIF defaults to a 512x512 preview, 9 frames, 200ms per frame; static 4K sizes do not apply to GIF.",
             "enum": [
               "png",
               "jpeg",
-              "webp"
+              "webp",
+              "gif"
             ],
             "title": "Output Format",
             "type": "string"
+          },
+          "frame_count": {
+            "anyOf": [
+              {
+                "maximum": 16,
+                "minimum": 2,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "GIF frame count, 2-16. Defaults to 9.",
+            "title": "Frame Count"
+          },
+          "frame_duration_ms": {
+            "anyOf": [
+              {
+                "maximum": 655350,
+                "minimum": 20,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "GIF frame duration in milliseconds, 20-655350; rounded to 10ms. Defaults to 200.",
+            "title": "Frame Duration Ms"
           },
           "response_format": {
             "default": "url",
@@ -226,6 +286,22 @@
       "name": "gpt_image_edit",
       "description": "Edit existing images from a text instruction with an explicitly selected GPT Image model through Ace Data Cloud. For the models supported by this connector, call `gpt_image_list_models`. Editing returns a `task_id`. Pass that ID to `gpt_image_get_task` to check completion and retrieve the result.",
       "inputSchema": {
+        "$defs": {
+          "ImageMarkup": {
+            "additionalProperties": false,
+            "properties": {
+              "image_url": {
+                "title": "Image Url",
+                "type": "string"
+              }
+            },
+            "required": [
+              "image_url"
+            ],
+            "title": "ImageMarkup",
+            "type": "object"
+          }
+        },
         "properties": {
           "image": {
             "anyOf": [
@@ -245,7 +321,7 @@
             "title": "Image"
           },
           "prompt": {
-            "description": "Text description of the desired edit. Max 1000 characters for gpt-image models. Describe what you want to change or add to the image.",
+            "description": "Text description of the desired edit. GPT Image models allow up to 32000 characters; dall-e-2 allows up to 1000. Describe what you want to change or add to the image.",
             "title": "Prompt",
             "type": "string"
           },
@@ -256,9 +332,18 @@
               "gpt-image-1.5",
               "gpt-image-2",
               "gpt-image-2.5-flare",
+              "gpt-image-2.6-flare",
+              "gpt-image-2.5-flare:reverse",
+              "gpt-image-2.6-flare:reverse",
               "gpt-image-2.5-flare:official",
+              "gpt-image-2.6-flare:official",
               "gpt-image-2.5-sunburst",
+              "gpt-image-2.6-sunburst",
+              "gpt-image-2.5-sunburst:reverse",
+              "gpt-image-2.6-sunburst:reverse",
               "gpt-image-2.5-sunburst:official",
+              "gpt-image-2.6-sunburst:official",
+              "gpt-image-2:reverse",
               "gpt-image-2:official"
             ],
             "title": "Model",
@@ -266,22 +351,42 @@
           },
           "size": {
             "default": "auto",
-            "description": "Output image dimensions as 'WIDTHxHEIGHT' or 'auto'. Default is 'auto'. GPT Image 2 and 2.5 models accept custom dimensions (multiples of 16, longer side ≤ 3840, total pixels 655,360–8,294,400, aspect ratio ≤ 3:1). Common presets — 1K: '1024x1024', '1536x1024', '1024x1536', '1792x1024', '1024x1792'; 2K: '2048x2048', '2048x1536', '1536x2048', '2048x1152', '1152x2048'; 4K: '2880x2880', '3264x2448', '2448x3264', '3840x2160', '2160x3840'. dall-e-2: '256x256', '512x512', '1024x1024'.",
+            "description": "Output image dimensions as 'WIDTHxHEIGHT' or 'auto'. Default is 'auto'. GPT Image 2, 2.5 and 2.6 models accept custom dimensions (multiples of 16, longer side ≤ 3840, total pixels 655,360–8,294,400, aspect ratio ≤ 3:1). Common presets — 1K: '1024x1024', '1536x1024', '1024x1536', '1792x1024', '1024x1792'; 2K: '2048x2048', '2048x1536', '1536x2048', '2048x1152', '1152x2048'; 4K: '2880x2880', '3264x2448', '2448x3264', '3840x2160', '2160x3840'. dall-e-2: '256x256', '512x512', '1024x1024'. These GPT Image limits apply to static images. GIF uses a 512x512 preview when size is auto; size, frame count and n share a separate model pixel budget.",
             "title": "Size",
             "type": "string"
           },
           "quality": {
             "default": "auto",
-            "description": "Output quality. Options: 'auto' (default), 'high', 'medium', 'low', 'standard'.",
+            "description": "Output quality. GPT Image: 'auto' (default), 'high', 'medium', 'low'. GPT Image 2.5 and 2.6 Flare/Sunburst (including ':reverse' and ':official') also support 'xhigh' and 'max'. Official variants bill actual token usage. dall-e-2: 'standard' only.",
             "enum": [
               "auto",
               "high",
               "medium",
               "low",
+              "xhigh",
+              "max",
               "standard"
             ],
             "title": "Quality",
             "type": "string"
+          },
+          "complexity": {
+            "anyOf": [
+              {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "GPT Image 2.6 only: planning complexity, independent of quality, with no separate surcharge. Omit for model default high; official variants still bill actual tokens.",
+            "title": "Complexity"
           },
           "n": {
             "anyOf": [
@@ -293,7 +398,7 @@
               }
             ],
             "default": null,
-            "description": "Number of images to generate (1-10). Default is 1.",
+            "description": "Number of output files (1-10), not GIF frames. Default is 1.",
             "title": "N"
           },
           "background": {
@@ -314,6 +419,22 @@
             "description": "Background handling. 'transparent' removes background, 'opaque' keeps it, 'auto' decides automatically.",
             "title": "Background"
           },
+          "markup": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/ImageMarkup"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "GPT Image 2.6 static edit annotation: HTTPS URL, PNG data URL or an object containing only image_url. PNG must contain transparent pixels and match the first reference after orientation; each image ≤ 16,777,216 pixels, annotation ≤ 40MB. Cannot combine with mask, GIF or prompt_rewriter; file_id is unsupported.",
+            "title": "Markup"
+          },
           "input_fidelity": {
             "anyOf": [
               {
@@ -328,19 +449,50 @@
               }
             ],
             "default": null,
-            "description": "How closely to follow the reference image. 'high' preserves more detail, 'low' allows more creative freedom.",
+            "description": "Omit for GPT Image 2/2.5/2.6. For earlier supported models, high preserves more detail, 'low' allows more creative freedom.",
             "title": "Input Fidelity"
           },
           "output_format": {
             "default": "png",
-            "description": "Output file format. Options: 'png' (default), 'jpeg', 'webp'.",
+            "description": "Output format: png (default), jpeg, webp; gif for GPT Image 2.6 Flare/Sunburst (standard/reverse/official). GIF defaults to a 512x512 preview, 9 frames, 200ms per frame; static 4K sizes do not apply to GIF.",
             "enum": [
               "png",
               "jpeg",
-              "webp"
+              "webp",
+              "gif"
             ],
             "title": "Output Format",
             "type": "string"
+          },
+          "frame_count": {
+            "anyOf": [
+              {
+                "maximum": 16,
+                "minimum": 2,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "GIF frame count, 2-16. Defaults to 9.",
+            "title": "Frame Count"
+          },
+          "frame_duration_ms": {
+            "anyOf": [
+              {
+                "maximum": 655350,
+                "minimum": 20,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "GIF frame duration in milliseconds, 20-655350; rounded to 10ms. Defaults to 200.",
+            "title": "Frame Duration Ms"
           },
           "response_format": {
             "default": "url",
@@ -569,6 +721,16 @@
             "default": null,
             "description": "Number of tasks per page. Default is 12.",
             "title": "Limit"
+          },
+          "count_mode": {
+            "default": "none",
+            "description": "Count mode. none (default) avoids a full count; exact attempts a total within 2 seconds and may fall back to a lower bound.",
+            "enum": [
+              "none",
+              "exact"
+            ],
+            "title": "Count Mode",
+            "type": "string"
           },
           "created_at_min": {
             "anyOf": [

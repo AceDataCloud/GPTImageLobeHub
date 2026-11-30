@@ -4,11 +4,11 @@
 
 [English](README.md) · [官方搜索入口（独立条目待发布）](https://lobehub.com/mcp?q=GPT%20Image) · [当前 API/价格](https://platform.acedata.cloud/documents/openai-images-generations?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=gpt-image_lobehub_readme_pricing)
 
-这是 **Ace Data Cloud 提供的 GPT Image 集成**，不是模型原厂官方插件。复用现有 [OpenAIMCP](https://github.com/AceDataCloud/OpenAIMCP) 和 `mcp-openai-pro`，不新建重复后台。这是新的纯 GPT Image STDIO 适配层，2026-10-18 尚未发布 PyPI 或 LobeHub，计划 identifier 为 `acedatacloud-gptimagelobehub`。底层现有 OpenAIMCP 同时含聊天/嵌入，此层只开放图片生成、编辑、同 ID 任务查询和 schema 派生的模型说明，真正提供独立分发价值。
+这是 **Ace Data Cloud 提供的 GPT Image 集成**，不是模型原厂官方插件。复用现有 [OpenAIMCP](https://github.com/AceDataCloud/OpenAIMCP) 和 `mcp-openai-pro`，不新建重复后台。独立 GPT Image stdio 适配层由 GitHub Releases 分发，LobeHub Market 投稿标识为 `acedatacloud-gptimagelobehub`。底层现有 OpenAIMCP 同时含聊天/嵌入，此层只开放图片生成、编辑、同 ID 任务查询和 schema 派生的模型说明，真正提供独立分发价值。
 
 ## 正式版本安装与发布
 
-PyPI 项目创建受现有发布者配额限制时，使用不可变的 [GitHub v0.1.1 正式产物](https://github.com/AceDataCloud/GPTImageLobeHub/releases/tag/v0.1.1)。先核对资产和 SHA256SUMS；[install-stdio.json](../install-stdio.json) 使用 uvx 和精确版本 wheel URL。PyPI、GitHub Release 与 LobeHub 收录分别验证，当前独立市场条目仍待发布。
+PyPI 项目创建受现有发布者配额限制时，使用不可变的 [GitHub v0.1.2 正式产物](https://github.com/AceDataCloud/GPTImageLobeHub/releases/tag/v0.1.2)。先核对资产和 SHA256SUMS；[install-stdio.json](../install-stdio.json) 使用 uvx 和精确版本 wheel URL。PyPI、GitHub Release 与 LobeHub 收录分别验证，当前独立市场条目仍待发布。
 
 维护者：v 版本 tag 触发测试、build、twine 校验并上传 wheel/sdist/SHA256SUMS。Release workflow 的 PyPI 发布单独显式 dispatch，使用既有组织 publisher；配额用尽时不重试或换身份绕过。
 
@@ -54,4 +54,4 @@ PyPI 项目创建受现有发布者配额限制时，使用不可变的 [GitHub 
 
 **底层包必须用 `mcp-openai-pro`；`mcp-openai` 属于其他作者。适配层只开放 GPT Image 工具，不开放聊天、嵌入或其他图片品牌。**
 
-本启动器直接执行固定共源 `mcp-openai-pro==2026.10.18.4 --profile gpt-image --transport stdio`；五工具为 `gpt_image_generate`、`gpt_image_edit`、`gpt_image_get_task`、`gpt_image_list_tasks`、`gpt_image_list_models`。模型策略、脱敏错误 metadata、任务格式全部来自共源，不复制实现、不加回退。开发：`pip install -e ".[test]"` 后 `python -m pytest`。
+本启动器直接执行固定共源 `mcp-openai-pro==2026.11.30.2 --profile gpt-image --transport stdio`，支持 17 个 GPT Image 模型 ID，包括 GPT Image 2.6 和显式 reverse 版本。五工具为 `gpt_image_generate`、`gpt_image_edit`、`gpt_image_get_task`、`gpt_image_list_tasks`、`gpt_image_list_models`。模型策略、脱敏错误 metadata、任务格式全部来自共源，不复制实现、不加回退。开发：`pip install -e ".[test]"` 后 `python -m pytest`。
