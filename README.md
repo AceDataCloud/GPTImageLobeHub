@@ -34,8 +34,6 @@ The final marketplace entry will run `gpt-image-lobehub` on LobeHub Desktop. Unt
 
 ![Copy an API Token in Ace Applications; real historical screenshot, referenced 2026-10-18](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
-![Create a dedicated key; credentials hidden; historical screenshot](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
-
 These images are real Ace Applications screenshots from the linked source commit, not evidence that this LobeHub card installed or ran. Their original capture date is not asserted.
 
 ## 3. Paste the Token in LobeHub
