@@ -3,7 +3,7 @@
   "icon": "https://cdn.acedata.cloud/uploads/plugin-gpt-image-dify-b525d3451af82c229d95.png",
   "identifier": "acedatacloud-gptimagelobehub",
   "name": "GPT Image by Ace Data Cloud",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "author": "Ace Data Cloud",
   "authorUrl": "https://github.com/AceDataCloud",
   "description": "GPT Image generation, editing, same-ID task retrieval/listing and free model information through Ace Data Cloud. Five tools from the pinned shared GPT Image profile; explicit selection from 17 GPT Image models and safe error metadata.",
